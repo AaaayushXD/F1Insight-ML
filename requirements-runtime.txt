@@ -1,0 +1,20 @@
+# API serving dependencies only.
+# Pinned to the versions that produced app/ml/outputs/*.joblib so those
+# artifacts unpickle cleanly. Training-only packages (optuna, shap, fastf1,
+# matplotlib, seaborn, pytest) stay in requirements.txt.
+#
+# xgboost-cpu is the same XGBoost 2.1.4 API as the default `xgboost` package,
+# without the Linux NVIDIA NCCL / CUDA libraries (~1GB+ installed).
+
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-dotenv==1.0.0
+requests==2.31.0
+httpx==0.25.2
+
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+joblib==1.5.3
+xgboost-cpu==2.1.4
